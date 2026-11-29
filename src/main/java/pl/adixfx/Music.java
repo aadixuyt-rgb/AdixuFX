@@ -260,12 +260,15 @@ public final class Music {
     }
 
     public static void tick(MinecraftClient mc) {
-        if (mc.world == null || !Config.d.music) {
+        if (!Config.d.music) {
             if (currentTrack != null) stop();
             return;
         }
         if (currentTrack == null) return;
 
+        // CustomPlayer uses Java Sound directly, outside Minecraft's SoundManager.
+        // Keep it running while Minecraft unloads/reloads a world (dimension change,
+        // teleport, server switch, respawn). A temporary null world must not stop music.
         if (currentTrack.isCustom()) {
             if (paused) return;
             CustomPlayer.tick();
@@ -275,6 +278,10 @@ public final class Music {
             }
             return;
         }
+
+        // Minecraft-managed sounds can be interrupted while a world is being replaced.
+        // Do not mistake that temporary transition for the end of the current track.
+        if (mc.world == null) return;
 
         if (paused) {
             // wyjście z menu pauzy gry wznawia wszystkie dźwięki - zatrzymujemy nasz utwór ponownie
