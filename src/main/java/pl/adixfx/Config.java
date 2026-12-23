@@ -36,6 +36,8 @@ public final class Config {
         public boolean stormLightning = true;
         /** Chmury burzowe nad graczem. */
         public boolean stormClouds = true;
+        /** Animowana zielona zorza na niebie. */
+        public boolean auroraEnabled = true;
         /** Błyskawica po zabiciu innego gracza. */
         public boolean killLightning = true;
         /** Osobny przełącznik małych świateł reagujących na muzykę. */
@@ -98,6 +100,7 @@ public final class Config {
                     // Starsze pliki config nie mają nowych opcji. Gson ustawia wtedy boolean na false,
                     // więc jawnie przywracamy ich wartości domyślne tylko dla brakujących pól.
                     if (!saved.has("stormClouds")) r.stormClouds = true;
+                    if (!saved.has("auroraEnabled")) r.auroraEnabled = true;
                     if (!saved.has("stormLightning")) r.stormLightning = true;
                     if (!saved.has("killLightning")) r.killLightning = true;
                     if (!saved.has("musicLights")) r.musicLights = true;
@@ -158,8 +161,10 @@ public final class Config {
         try {
             Path file = profilesDir().resolve(name + ".json");
             if (!Files.exists(file)) return false;
-            Data loaded = GSON.fromJson(Files.readString(file), Data.class);
+            JsonObject profileJson = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+            Data loaded = GSON.fromJson(profileJson, Data.class);
             if (loaded == null) return false;
+            if (!profileJson.has("auroraEnabled")) loaded.auroraEnabled = true;
             // Profile nie nadpisuje playlisty, własnych plików ani ustawień odtwarzania.
             Data current = d;
             loaded.music = current.music;
