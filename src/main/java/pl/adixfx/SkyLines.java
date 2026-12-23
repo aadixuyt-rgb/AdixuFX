@@ -20,6 +20,8 @@ public final class SkyLines {
     private SkyLines() {}
 
     public static void render(WorldRenderContext context) {
+        if (!Config.d.auroraEnabled) return;
+
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.world == null || client.player == null) return;
 
