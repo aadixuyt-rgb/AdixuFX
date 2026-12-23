@@ -24,3 +24,7 @@ Nowe utwory dodawane przyciskiem **Dodaj utwór** (przeciągnięcie pliku MP3 lu
 ## Build
 
 Wrzuć na GitHuba → Actions → artefakt **AdixFX-mod** (jar). Lokalnie: `gradle build`.
+
+## Zorza (aurora)
+
+Animowane zielone smugi na niebie można niezależnie włączać i wyłączać w menu AdixFX na stronie „Hitboxy”, przełącznikiem „Zorza (aurora)”. Ustawienie jest zapisywane w konfiguracji i profilach.
